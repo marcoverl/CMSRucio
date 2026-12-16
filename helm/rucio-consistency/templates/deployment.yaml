@@ -50,10 +50,13 @@ spec:
             - name: RUCIO_CFG_DATABASE_DEFAULT
               valueFrom:
                 secretKeyRef:
-                  name: "rucio-secrets"
-                  key: db_ro_string
+                  name: db-secrets
+                  key: DEFAULT
             - name: RUCIO_CFG_DATABASE_SCHEMA
-              value: {{ .Values.consistency.schema }}
+              valueFrom:
+                secretKeyRef:
+                  name: db-secrets
+                  key: SCHEMA
             - name: PROMETHEUS_SERVERS
               value: {{ .Values.consistency.prometheus_servers }}
             - name: PROMETHEUS_PREFIX
@@ -134,7 +137,7 @@ spec:
       - name: proxy-volume
         secret:
           defaultMode: 420
-          secretName: server-rucio-x509up
+          secretName: rucio-x509up
 {{- range $key, $val := .Values.secretMounts  }}
       - name: {{ coalesce $val.volumeName $val.secretName $val.secretFullName }}
         secret:
