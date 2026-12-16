@@ -1,3 +1,4 @@
+{{- if .Values.consistency.reportPvc }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -9,6 +10,7 @@ spec:
     requests:
       storage: {{ .Values.consistency.reportSize }}
   storageClassName: local-path
+{{- end }}
 #
 #
 #kind: PersistentVolumeClaim

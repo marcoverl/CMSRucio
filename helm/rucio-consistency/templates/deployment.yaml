@@ -126,14 +126,20 @@ spec:
       terminationGracePeriodSeconds: 30
       volumes:
       - name: csi-data-cinderplugin
+{{- if .Values.consistency.scratchPvc }}
+        persistentVolumeClaim:
+          claimName: {{ .Release.Name }}-scratch-pvc
+          readOnly: false
+{{- else }}
         emptyDir: {}
-        #persistentVolumeClaim:
-        #  claimName: {{ .Release.Name }}-scratch-pvc
-        #  readOnly: false
+{{- end }}
       - name: consistency-dump
+{{- if .Values.consistency.reportPvc }}
+        persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-report-pvc
+{{- else }}
         emptyDir: {}
-        #persistentVolumeClaim:
-        #    claimName: {{ .Release.Name }}-report-pvc
+{{- end }}
       - name: proxy-volume
         secret:
           defaultMode: 420

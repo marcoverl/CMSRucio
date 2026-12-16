@@ -27,7 +27,9 @@ consistency:
   request_retries: ""
   schema: "CMS_RUCIO_PROD"
   logLevel: "INFO"
-  scratchSize: 100Gi
+  scratchPvc: true
+  scratchSize: 10Gi
+  reportPvc: false
   reportSize: 10Gi
   defaultRoot: "/path/to/nowhere"
   rucioCfgSecret: "this-one"
