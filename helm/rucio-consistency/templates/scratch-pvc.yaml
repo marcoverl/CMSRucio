@@ -8,4 +8,4 @@ spec:
   resources:
     requests:
       storage: {{ .Values.consistency.scratchSize }}
-  storageClassName: csi-sc-cpio1
+  storageClassName: local-path
