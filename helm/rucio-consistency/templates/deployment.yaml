@@ -35,7 +35,7 @@ spec:
       initContainers:
       - name: install-policy-packages
         # A slim Python image could be used instead, but using the same image as the base image for the main container ensures that the same Python version is used
-        image: "{{ include "rucio.image.registry" . }}almalinux:9"
+        image: "almalinux:9"
         command:
           - /bin/bash
           - -e
@@ -173,7 +173,7 @@ spec:
         emptyDir: {}
       {{- else }}
         persistentVolumeClaim:
-          claimName: {{ include "rucio.pvc.claimName" . }}
+          claimName: {{ .Values.policyPackages.pvc.name }}-pvc
       {{- end }}
       {{- end }}
       - name: csi-data-cinderplugin
