@@ -1,3 +1,4 @@
+{{- if .Values.enabled }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -12,40 +13,6 @@ data:
         ignore_list:
 {{ toYaml . | indent 12 }}
 {{- end }}
-        scanner:
-          recursion:      1
-          nworkers:       8
-          timeout:        3600
-{{- if  (.Values.consistency.filter) }}
-          filter: {{ .Values.consistency.filter }}
-{{- end }}
-          server_root: {{.Values.consistency.defaultRoot }}
-          remove_prefix: /
-          add_prefix: /
-          roots:
-          - path: /store/express
-          - path: /store/mc
-          - path: /store/data
-          - path: /store/generator
-          - path: /store/results
-          - path: /store/hidata
-          - path: /store/himc
-          - path: /store/relval
-        davs_scanner:
-          nworkers:       32
-          timeout:        3600
-          server_root: {{.Values.consistency.defaultRoot }}
-          remove_prefix: /
-          add_prefix: /
-          roots:
-          - path: /store/express
-          - path: /store/mc
-          - path: /store/data
-          - path: /store/generator
-          - path: /store/results
-          - path: /store/hidata
-          - path: /store/himc
-          - path: /store/relval
         dbdump:
 {{- if  (.Values.consistency.filter) }}
           filter: {{ .Values.consistency.filter }}
@@ -60,7 +27,6 @@ data:
         missing_action:
           max_fraction: 0.01
           max_age_last_run: 3
-
 
 {{ range $site, $config := .Values.consistency.sites }}
 {{- if $config }}
@@ -95,6 +61,14 @@ data:
 {{- if  ($config.maxmissfraction) }}
         missing_action:
           max_fraction: {{ $config.maxmissfraction }}
+{{- end }}
+{{- else }}
+      {{ $site }}:
+{{- with $config.davs_scanner.roots }}
+        davs_scanner:
+          roots:
+{{ toYaml . | indent 12 }}
+{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}

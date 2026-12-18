@@ -1,3 +1,4 @@
+{{- if .Values.enabled }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -57,26 +58,26 @@ data:
       #    notifyOnSuccess: [*filesystemSink]  # what to do with result when the job succeeds
       #
       # Special checker for RAL disk
-      cleanup:
-        cmd: /consistency/cleanup.sh
-        onError: Continue
-        time: 'R R R * * *'
-      RAL_Disk_pre:
-        cmd: /consistency/RAL_Disk_pre.sh
-        onError: Continue
-        time: 'R 5 0 * * 5'
-      RAL_Disk_post:
-        cmd: /consistency/RAL_Disk_post.sh
-        onError: Continue
-        time: 'R 30 23 * * 5'
-      RAL_Tape_pre:
-        cmd: /consistency/RAL_Tape_pre.sh
-        onError: Continue
-        time: 'R 10 0 * * 3'
-      RAL_Tape_post:
-        cmd: /consistency/RAL_Tape_post.sh
-        onError: Continue
-        time: 'R 20 23 * * 3'
+      # cleanup:
+      #   cmd: /consistency/cleanup.sh
+      #   onError: Continue
+      #   time: 'R R R * * *'
+      # RAL_Disk_pre:
+      #   cmd: /consistency/RAL_Disk_pre.sh
+      #   onError: Continue
+      #   time: 'R 5 0 * * 5'
+      # RAL_Disk_post:
+      #   cmd: /consistency/RAL_Disk_post.sh
+      #   onError: Continue
+      #   time: 'R 30 23 * * 5'
+      # RAL_Tape_pre:
+      #   cmd: /consistency/RAL_Tape_pre.sh
+      #   onError: Continue
+      #   time: 'R 10 0 * * 3'
+      # RAL_Tape_post:
+      #   cmd: /consistency/RAL_Tape_post.sh
+      #   onError: Continue
+      #   time: 'R 20 23 * * 3'
 {{- range $site, $config := .Values.consistency.sites }}
 {{ if gt $config.interval 0.0 }}
       {{ $site }}:
@@ -106,6 +107,7 @@ data:
         time: 'R R R R * *'
 {{ else }}
         time: 'R R R */{{ $config.interval }} * *'
+{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}

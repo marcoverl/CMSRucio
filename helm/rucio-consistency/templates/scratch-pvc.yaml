@@ -1,3 +1,4 @@
+{{- if .Values.enabled }}
 {{- if .Values.consistency.scratchPvc }}
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -10,4 +11,5 @@ spec:
     requests:
       storage: {{ .Values.consistency.scratchSize }}
   storageClassName: local-path
+{{- end }}
 {{- end }}

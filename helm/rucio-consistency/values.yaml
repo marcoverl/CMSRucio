@@ -2,6 +2,7 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
+enabled: false
 replicaCount: 1
 
 image:
@@ -23,6 +24,7 @@ consistency:
   rucio_host: ""
   auth_host: ""
   auth_type: ""
+  rucio_account: ""
   ca_cert: ""
   request_retries: ""
   schema: "CMS_RUCIO_PROD"

@@ -1,3 +1,4 @@
+{{- if .Values.enabled }}
 {{- if .Values.scratchStorageClass.create -}}
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -6,4 +7,5 @@ metadata:
 provisioner: cinder.csi.openstack.org
 parameters:
   type: cpio1
+{{- end }}
 {{- end }}

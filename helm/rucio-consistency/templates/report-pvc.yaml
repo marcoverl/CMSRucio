@@ -1,3 +1,4 @@
+{{- if .Values.enabled }}
 {{- if .Values.consistency.reportPvc }}
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -29,3 +30,4 @@ spec:
 #{{- else -}}
 #  storageClassName: meyrin-cephfs
 #{{- end }}
+{{- end }}
