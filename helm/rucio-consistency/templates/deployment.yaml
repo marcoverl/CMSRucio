@@ -65,11 +65,11 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
-            {{- if .Values.policyPackages.enabled}}
+            {{- if .Values.policyPackages.enabled }}
             - name: PYTHONPATH
               value: {{.Values.policyPackages.mountPath}}
             - name: RUCIO_POLICY_PACKAGE
-              value: {{.Values.policyPackages.packages[0].moduleName}}
+              value: {{.Values.policyPackages.packages.moduleName}}
             {{- end}}
 {{- if .Values.consistency.useJobber}}
             - name: RUCIO_USING_JOBBER
