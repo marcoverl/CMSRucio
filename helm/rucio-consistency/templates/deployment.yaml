@@ -68,6 +68,8 @@ spec:
             {{- if .Values.policyPackages.enabled}}
             - name: PYTHONPATH
               value: {{.Values.policyPackages.mountPath}}
+            - name: RUCIO_POLICY_PACKAGE
+              value: {{.Values.policyPackages.packages[0].moduleName}}
             {{- end}}
 {{- if .Values.consistency.useJobber}}
             - name: RUCIO_USING_JOBBER
