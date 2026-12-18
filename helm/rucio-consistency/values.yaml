@@ -17,10 +17,32 @@ jobber:
       type: stdout
       data: [stdout, stderr]
 
+policyPackages:
+  enabled: false
+  ephemeralVolume: false
+  mountPath: /opt/policy_packages/
+  pvc:
+    # Set true to create a PVC for the policy packages; leave false if providing it separately.
+    createPvc: false
+    name: policy-package-volume
+    # Whether to prepend the release name to the PVC name provided.
+    prependReleaseName: false
+  resources:
+    requests:
+      # Storage required by the policy packages - resize if needed
+      storage: 100Mi
+  storageClass:
+    name:
+  packages:
+  - moduleName: CustomRucioPolicy
+    requirement: "git+https:your-repo"
+    version: git-version
+
 consistency:
   prometheus_servers: ""
   prometheus_prefix: ""
   prometheus_labels: ""
+  lfn2pfn_algorithm_default: "identity"
   rucio_host: ""
   auth_host: ""
   auth_type: ""
